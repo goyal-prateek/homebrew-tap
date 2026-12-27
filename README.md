@@ -7,6 +7,13 @@ brew install goyal-prateek/tap/burrow-cli
 burrow
 ```
 
-Press Enter for a local demo. For public hosting, run `burrow setup` and follow the [publishing guide](https://github.com/goyal-prateek/burrow#publish-an-app).
+Press Enter for the offline demo. To make a local HTTP app public, connect a domain managed by Cloudflare DNS and publish its port:
 
-Use the full name because the core formula named burrow installs a different program. To upgrade, run `brew upgrade goyal-prateek/tap/burrow-cli`. Removing the package leaves your private state in ~/.burrow.
+```sh
+burrow setup
+burrow publish 3000
+```
+
+Use `burrow publish blog 3000` to choose a subdomain. See the [publishing guide](https://github.com/goyal-prateek/burrow#publish-an-app) for details.
+
+Upgrade with `brew update` followed by `brew upgrade goyal-prateek/tap/burrow-cli`.
