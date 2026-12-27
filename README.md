@@ -7,6 +7,8 @@ brew install goyal-prateek/tap/burrow-cli
 burrow
 ```
 
+Run `burrow help` to see all commands and flags. Use `burrow help publish` for port and hostname examples.
+
 Press Enter for the offline demo. To make a local HTTP app public, connect a domain managed by Cloudflare DNS and publish its port:
 
 ```sh
