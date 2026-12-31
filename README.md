@@ -1,4 +1,19 @@
-# Burrow for Homebrew
+# Homebrew Tap
+
+## Debrix Dictate
+
+Install [Debrix Dictate](https://github.com/goyal-prateek/debrix-dictate) on an Apple silicon Mac with Xcode 27 or later. If standalone Command Line Tools are installed, Homebrew requires them to support your macOS version.
+
+```sh
+brew tap goyal-prateek/tap
+brew trust --formula goyal-prateek/tap/debrix-dictate
+brew install goyal-prateek/tap/debrix-dictate
+debrix-dictate
+```
+
+Homebrew builds the app locally. Run `debrix-dictate` to open it from Applications. Use **Settings → General** in the app to turn on **Open at Login** or install updates.
+
+## Burrow
 
 Install the [Burrow terminal dashboard](https://github.com/goyal-prateek/burrow) on macOS.
 
