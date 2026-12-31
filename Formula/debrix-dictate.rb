@@ -1,8 +1,8 @@
 class DebrixDictate < Formula
   desc "Offline menu bar dictation for Apple silicon Macs"
   homepage "https://github.com/goyal-prateek/debrix-dictate"
-  url "https://github.com/goyal-prateek/debrix-dictate/archive/refs/tags/v1.7.0.tar.gz"
-  sha256 "516aeefcf745f0d9c6199ab0cf7473a9896c10a6bf5ea407703c999f371a855e"
+  url "https://github.com/goyal-prateek/debrix-dictate/archive/refs/tags/v1.7.4.tar.gz"
+  sha256 "e44848201a66fc897679232f049b5251bbd8613aad67e663ea4c1f2ab19f7470"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -20,9 +20,11 @@ class DebrixDictate < Formula
     ENV["CARGO_HOME"] = buildpath/".cargo-home"
     ENV["CARGO_NET_OFFLINE"] = "true"
     ENV["DEVELOPER_DIR"] = MacOS::Xcode.prefix.to_s
+    # Swift macro subprocesses already run inside Homebrew's build sandbox.
     system "xcodebuild", "-quiet", "-project", "LocalDictation.xcodeproj",
            "-scheme", "Debrix Dictate", "-configuration", "Release",
            "-destination", "platform=macOS,arch=arm64", "-derivedDataPath", buildpath/"build",
+           "OTHER_SWIFT_FLAGS=$(inherited) -Xfrontend -disable-sandbox",
            "CODE_SIGN_IDENTITY=-", "DEVELOPMENT_TEAM=", "DEBRIX_HOMEBREW_PREFIX=#{HOMEBREW_PREFIX}"
     libexec.install "build/Build/Products/Release/Debrix Dictate.app"
     system "xcrun", "swiftc", "-O", "-parse-as-library", "-swift-version", "6",
