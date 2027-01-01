@@ -1,8 +1,8 @@
 class DebrixDictate < Formula
   desc "Offline menu bar dictation for Apple silicon Macs"
   homepage "https://github.com/goyal-prateek/debrix-dictate"
-  url "https://github.com/goyal-prateek/debrix-dictate/archive/refs/tags/v1.7.4.tar.gz"
-  sha256 "e44848201a66fc897679232f049b5251bbd8613aad67e663ea4c1f2ab19f7470"
+  url "https://github.com/goyal-prateek/debrix-dictate/archive/refs/tags/v1.7.5.tar.gz"
+  sha256 "d49f18ac60253ca17071f3ad23e9b3d8c4d7772225a2fc8cf328fe36242cc948"
   license "Apache-2.0"
 
   depends_on arch: :arm64
